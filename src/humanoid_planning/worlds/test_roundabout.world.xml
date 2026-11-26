@@ -1,0 +1,207 @@
+<mvsim_world version="1.0">
+  <!-- Simulation settings -->
+  <simul_timestep>5e-3</simul_timestep>
+
+  <!-- GUI options -->
+  <gui>
+    <cam_distance>18</cam_distance>
+  </gui>
+
+  <!-- Ground grid -->
+  <element class="ground_grid">
+    <floating_grid_lines_separation>1.0</floating_grid_lines_separation>
+  </element>
+
+  <!-- ========================================== -->
+  <!-- REUSABLE TEMPLATES                         -->
+  <!-- ========================================== -->
+  <block:class name="bollard">
+    <shape>
+      <pt>-0.18 -0.18</pt>
+      <pt> 0.18 -0.18</pt>
+      <pt> 0.18  0.18</pt>
+      <pt>-0.18  0.18</pt>
+    </shape>
+    <zmin>0.0</zmin>
+    <zmax>0.90</zmax>
+    <color>#d9822b</color>
+  </block:class>
+
+  <block:class name="planter_box">
+    <shape>
+      <pt>-0.50 -0.50</pt>
+      <pt> 0.50 -0.50</pt>
+      <pt> 0.50  0.50</pt>
+      <pt>-0.50  0.50</pt>
+    </shape>
+    <zmin>0.0</zmin>
+    <zmax>0.65</zmax>
+    <color>#3b6e8c</color>
+  </block:class>
+
+  <!-- ========================================== -->
+  <!-- CENTRAL ROUNDABOUT ISLAND (RADIUS ~2.0M)    -->
+  <!-- ========================================== -->
+  <block>
+    <init_pose>0.0 0.0 0</init_pose>
+    <shape>
+      <pt>-1.90 -0.80</pt>
+      <pt>-0.80 -1.90</pt>
+      <pt> 0.80 -1.90</pt>
+      <pt> 1.90 -0.80</pt>
+      <pt> 1.90  0.80</pt>
+      <pt> 0.80  1.90</pt>
+      <pt>-0.80  1.90</pt>
+      <pt>-1.90  0.80</pt>
+    </shape>
+    <zmin>0.0</zmin>
+    <zmax>0.35</zmax>
+    <color>#4f772d</color>
+  </block>
+
+  <!-- ========================================== -->
+  <!-- OUTER PERIMETER WALLS (16m x 16m ARENA)    -->
+  <!-- ========================================== -->
+  <!-- North Wall -->
+  <block>
+    <init_pose>0.0 8.0 0</init_pose>
+    <shape><pt>-8.1 -0.1</pt><pt>8.1 -0.1</pt><pt>8.1 0.1</pt><pt>-8.1 0.1</pt></shape>
+    <zmin>0.0</zmin><zmax>2.0</zmax><color>#8c8c8c</color>
+  </block>
+  <!-- South Wall -->
+  <block>
+    <init_pose>0.0 -8.0 0</init_pose>
+    <shape><pt>-8.1 -0.1</pt><pt>8.1 -0.1</pt><pt>8.1 0.1</pt><pt>-8.1 0.1</pt></shape>
+    <zmin>0.0</zmin><zmax>2.0</zmax><color>#8c8c8c</color>
+  </block>
+  <!-- East Wall -->
+  <block>
+    <init_pose>8.0 0.0 0</init_pose>
+    <shape><pt>-0.1 -8.0</pt><pt>0.1 -8.0</pt><pt>0.1 8.0</pt><pt>-0.1 8.0</pt></shape>
+    <zmin>0.0</zmin><zmax>2.0</zmax><color>#8c8c8c</color>
+  </block>
+  <!-- West Wall -->
+  <block>
+    <init_pose>-8.0 0.0 0</init_pose>
+    <shape><pt>-0.1 -8.0</pt><pt>0.1 -8.0</pt><pt>0.1 8.0</pt><pt>-0.1 8.0</pt></shape>
+    <zmin>0.0</zmin><zmax>2.0</zmax><color>#8c8c8c</color>
+  </block>
+
+  <!-- ========================================== -->
+  <!-- APPROACH CORRIDOR DIVIDERS (4.0M LANES)    -->
+  <!-- ========================================== -->
+  <!-- North-West Corner Block -->
+  <block>
+    <init_pose>-5.0 5.0 0</init_pose>
+    <shape><pt>-3.0 -3.0</pt><pt>3.0 -3.0</pt><pt>3.0 3.0</pt><pt>-3.0 3.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#a0a0a0</color>
+  </block>
+  <!-- North-East Corner Block -->
+  <block>
+    <init_pose>5.0 5.0 0</init_pose>
+    <shape><pt>-3.0 -3.0</pt><pt>3.0 -3.0</pt><pt>3.0 3.0</pt><pt>-3.0 3.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#a0a0a0</color>
+  </block>
+  <!-- South-West Corner Block -->
+  <block>
+    <init_pose>-5.0 -5.0 0</init_pose>
+    <shape><pt>-3.0 -3.0</pt><pt>3.0 -3.0</pt><pt>3.0 3.0</pt><pt>-3.0 3.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#a0a0a0</color>
+  </block>
+  <!-- South-East Corner Block -->
+  <block>
+    <init_pose>5.0 -5.0 0</init_pose>
+    <shape><pt>-3.0 -3.0</pt><pt>3.0 -3.0</pt><pt>3.0 3.0</pt><pt>-3.0 3.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#a0a0a0</color>
+  </block>
+
+  <!-- ========================================== -->
+  <!-- CLOSE OFF APPROACH LANES (RING-ONLY LOOP)  -->
+  <!-- ========================================== -->
+  <!-- North lane gate -->
+  <block>
+    <init_pose>0.0 4.0 0</init_pose>
+    <shape><pt>-2.0 -0.15</pt><pt>2.0 -0.15</pt><pt>2.0 0.15</pt><pt>-2.0 0.15</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#c94a4a</color>
+  </block>
+  <!-- South lane gate -->
+  <block>
+    <init_pose>0.0 -4.0 0</init_pose>
+    <shape><pt>-2.0 -0.15</pt><pt>2.0 -0.15</pt><pt>2.0 0.15</pt><pt>-2.0 0.15</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#c94a4a</color>
+  </block>
+  <!-- East lane gate -->
+  <block>
+    <init_pose>4.0 0.0 0</init_pose>
+    <shape><pt>-0.15 -2.0</pt><pt>0.15 -2.0</pt><pt>0.15 2.0</pt><pt>-0.15 2.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#c94a4a</color>
+  </block>
+  <!-- West lane gate -->
+  <block>
+    <init_pose>-4.0 0.0 0</init_pose>
+    <shape><pt>-0.15 -2.0</pt><pt>0.15 -2.0</pt><pt>0.15 2.0</pt><pt>-0.15 2.0</pt></shape>
+    <zmin>0.0</zmin><zmax>1.5</zmax><color>#c94a4a</color>
+  </block>
+
+  <!-- ========================================== -->
+  <!-- OBSTACLES & MARKERS                        -->
+  <!-- ========================================== -->
+  <block class="planter_box"><init_pose>0.0 0.0 0</init_pose></block>
+
+  <!-- Bollards near approach entries -->
+  <block class="bollard"><init_pose>-1.8 -3.4 0</init_pose></block>
+  <block class="bollard"><init_pose> 1.8 -3.4 0</init_pose></block>
+  <block class="bollard"><init_pose> 3.4 -1.8 0</init_pose></block>
+  <block class="bollard"><init_pose> 3.4  1.8 0</init_pose></block>
+  <block class="bollard"><init_pose> 1.8  3.4 0</init_pose></block>
+  <block class="bollard"><init_pose>-1.8  3.4 0</init_pose></block>
+  <block class="bollard"><init_pose>-3.4  1.8 0</init_pose></block>
+  <block class="bollard"><init_pose>-3.4 -1.8 0</init_pose></block>
+
+  <!-- ========================================== -->
+  <!-- DIFFERENTIAL-DRIVE ROBOT                   -->
+  <!-- ========================================== -->
+  <vehicle name="robot1">
+    <!-- Spawns inside the roundabout ring facing East -->
+    <init_pose>0.0 -3.0 0</init_pose>
+
+    <dynamics class="differential">
+      <l_wheel pos="0.0  0.21" mass="2.0" width="0.08" diameter="0.22">
+        <lateral_friction>0.6</lateral_friction>
+      </l_wheel>
+      <r_wheel pos="0.0 -0.21" mass="2.0" width="0.08" diameter="0.22">
+        <lateral_friction>0.6</lateral_friction>
+      </r_wheel>
+
+      <chassis mass="10.0" zmin="0.05" zmax="0.50" restitution="0.2">
+        <shape>
+          <pt>-0.18 -0.22</pt>
+          <pt> 0.18 -0.22</pt>
+          <pt> 0.25 -0.14</pt>
+          <pt> 0.25  0.14</pt>
+          <pt> 0.18  0.22</pt>
+          <pt>-0.18  0.22</pt>
+          <pt>-0.25  0.14</pt>
+          <pt>-0.25 -0.14</pt>
+        </shape>
+      </chassis>
+
+      <controller class="twist_pid">
+        <KP>2.0</KP>
+        <KI>0.8</KI>
+        <KD>0.05</KD>
+        <max_torque>8.0</max_torque>
+        <V>0.0</V><W>0</W>
+      </controller>
+    </dynamics>
+
+    <include file="/opt/ros/jazzy/share/mvsim/definitions/lidar2d.sensor.xml"
+             sensor_name="laser1"
+             sensor_x="0.15"
+             sensor_y="0.0"
+             sensor_z="0.55"
+             sensor_yaw="0"
+             fov_degrees="270"
+             sensor_nrays="540" />
+  </vehicle>
+</mvsim_world>
