@@ -1,0 +1,11 @@
+# macOS override: Docker Desktop runs Linux containers in a VM without native
+# X11/GPU passthrough or host networking.
+services:
+  dev:
+    network_mode: bridge
+    environment:
+      - QT_QPA_PLATFORM=offscreen
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+      - GZ_SIM_RESOURCE_PATH=/home/ros/ws/src/humanoid_planning/worlds
+    volumes:
+      - ./:/home/ros/ws
