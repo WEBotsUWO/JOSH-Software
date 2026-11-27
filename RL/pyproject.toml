@@ -1,0 +1,18 @@
+[project]
+name = "rl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "rsl>=0.2.1",
+    "rsl-rl-lib>=6.0.0",
+    "torch>=2.15.0",
+]
+
+[project.scripts]
+rl = "rl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
