@@ -37,3 +37,17 @@ def standing_height(
 
     height_diff_squared = torch.square(height-target_height) # computes the squared difference between h and h*
     return torch.exp(-height_diff_squared/std**2) # returns the full equation as a vector
+
+def stability(
+    # Implements the stability reward R_stability = exp(-||v||/sigma_v^2 - ||w||/sigma_w^2)
+    env: ManagerBasedRLEnv,
+    std_v = 0.15,
+    std_w = 0.5,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+) -> torch.Tensor:
+    asset: Articulation = env.scene[asset_cfg.name]
+    lin_vel = torch.norm(asset.data.root_lin_vel_b, dim = 1) # gets overall linear velocity
+    ang_vel = torch.norm(asset.data.root_ang_vel_b, dim = 1) # gets overall angular velocity
+    
+    return torch.exp(-torch.square(lin_vel)/std_v**2 - torch.square(ang_vel)/std_w**2)
+    
